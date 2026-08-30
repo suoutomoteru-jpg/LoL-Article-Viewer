@@ -28,14 +28,18 @@ iPadでの読書に最適化したビューワーです。ビルド不要の静�
 3. ホーム画面のアイコンから起動すると、アドレスバーのないアプリのような見た目・
    挙動で使えます（オフライン時もアプリの画面自体は開けます。翻訳には通信が必要です）。
 
-## ホスティング（GitHub Pages の例）
+## ホスティング（GitHub Pages）
 
-このリポジトリの `main`（またはこのブランチ）を GitHub Pages で公開すれば、
-追加のビルドや依存関係のインストールなしにそのまま利用できます。
+`.github/workflows/deploy-pages.yml` により、`main` ブランチと
+`claude/reddit-alternating-viewer-sfwa7p` ブランチへのpush時に自動でGitHub Pagesへ
+デプロイされます（ビルド不要、静的ファイルをそのまま公開）。手動で実行したい場合は
+GitHubの「Actions」タブから “Deploy to GitHub Pages” を `workflow_dispatch` で実行
+できます。
 
-```
-Settings → Pages → Source を該当ブランチ / ルートディレクトリに設定
-```
+初回のみ、リポジトリの Settings → Pages → Build and deployment → Source で
+「GitHub Actions」を選択してください（このワークフロー自体が初回実行時に自動で
+有効化を試みますが、リポジトリの権限設定によっては手動選択が必要な場合があります）。
+公開後のURLは `https://<ユーザー名>.github.io/<リポジトリ名>/` になります。
 
 ## 翻訳について
 
