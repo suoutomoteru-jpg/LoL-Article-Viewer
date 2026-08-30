@@ -1,0 +1,16 @@
+{
+  "name": "Reddit 対訳ビューワー",
+  "short_name": "対訳ビューワー",
+  "description": "Reddit本文を一文ずつ日本語訳と英語原文で交互に表示するiPad向けリーダー",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0f1115",
+  "theme_color": "#0f1115",
+  "lang": "ja",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

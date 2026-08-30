@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Reddit 対訳ビューワー</title>
+
+<!-- iPad / Safari home screen app behavior -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="対訳ビューワー">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0f1115">
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <h1>Reddit 対訳ビューワー</h1>
+  <button id="settingsBtn" class="icon-btn" aria-label="設定" title="設定">⚙️</button>
+</header>
+
+<main id="app">
+
+  <!-- ===== Input screen ===== -->
+  <section id="inputScreen" class="screen">
+    <div class="panel">
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="paste">テキストを貼り付け</button>
+        <button class="tab-btn" data-tab="url">URLから取得（ベータ）</button>
+      </div>
+
+      <div class="tab-panel" data-tab-panel="paste">
+        <label class="field">
+          <span>タイトル（任意）</span>
+          <input type="text" id="titleInput" placeholder="投稿のタイトル">
+        </label>
+        <label class="field">
+          <span>本文（英語）</span>
+          <textarea id="bodyInput" rows="10" placeholder="Redditの投稿本文やコメントをここに貼り付けてください（英語）"></textarea>
+        </label>
+        <button id="loadPasteBtn" class="primary-btn">読み込む</button>
+      </div>
+
+      <div class="tab-panel hidden" data-tab-panel="url">
+        <p class="hint">Reddit投稿のURLから本文抽出を試みます。抽出がうまくいかない場合は「テキストを貼り付け」をご利用ください。</p>
+        <label class="field">
+          <span>Reddit投稿URL</span>
+          <input type="url" id="urlInput" placeholder="https://www.reddit.com/r/.../comments/...">
+        </label>
+        <button id="loadUrlBtn" class="primary-btn">取得する</button>
+        <p id="urlStatus" class="status"></p>
+      </div>
+    </div>
+
+    <div class="panel history-panel" id="historyPanel" hidden>
+      <h2>最近の記事</h2>
+      <ul id="historyList"></ul>
+    </div>
+  </section>
+
+  <!-- ===== Reader screen ===== -->
+  <section id="readerScreen" class="screen hidden">
+    <div class="reader-toolbar">
+      <button id="backBtn" class="icon-btn" aria-label="戻る" title="戻る">←</button>
+      <h2 id="readerTitle" class="reader-title"></h2>
+      <div class="reader-toolbar-spacer"></div>
+    </div>
+    <div id="translateProgress" class="progress-bar"><div id="translateProgressFill"></div></div>
+    <div id="sentenceList" class="sentence-list"></div>
+  </section>
+
+</main>
+
+<!-- ===== Settings drawer ===== -->
+<div id="settingsOverlay" class="overlay hidden">
+  <div class="drawer">
+    <div class="drawer-header">
+      <h2>設定</h2>
+      <button id="closeSettingsBtn" class="icon-btn" aria-label="閉じる">✕</button>
+    </div>
+
+    <div class="setting-group">
+      <span class="setting-label">表示順</span>
+      <div class="segmented" id="orderSegmented">
+        <button data-value="ja-en" class="active">日本語 → 英語</button>
+        <button data-value="en-ja">英語 → 日本語</button>
+      </div>
+    </div>
+
+    <div class="setting-group">
+      <span class="setting-label">原文の表示</span>
+      <div class="segmented" id="revealSegmented">
+        <button data-value="always" class="active">常に表示</button>
+        <button data-value="tap">タップで表示</button>
+      </div>
+    </div>
+
+    <div class="setting-group">
+      <span class="setting-label">文字サイズ</span>
+      <div class="segmented" id="fontSegmented">
+        <button data-value="small">小</button>
+        <button data-value="medium" class="active">中</button>
+        <button data-value="large">大</button>
+        <button data-value="xlarge">特大</button>
+      </div>
+    </div>
+
+    <div class="setting-group">
+      <span class="setting-label">配色</span>
+      <div class="segmented" id="themeSegmented">
+        <button data-value="system" class="active">端末に合わせる</button>
+        <button data-value="light">ライト</button>
+        <button data-value="dark">ダーク</button>
+      </div>
+    </div>
+
+    <p class="hint small">
+      翻訳には無料のGoogle翻訳エンドポイントを利用しています。通信環境や利用状況によって
+      翻訳できない場合があります。その場合は少し待ってから再読み込みしてください。
+    </p>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
