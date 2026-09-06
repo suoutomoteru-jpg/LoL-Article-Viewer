@@ -1,11 +1,13 @@
 // Minimal app-shell cache so the viewer still opens offline.
 // Translation requests (network) are intentionally left untouched.
-const CACHE_NAME = "rav-shell-v1";
+const CACHE_NAME = "rav-shell-v2";
 const SHELL_FILES = [
   "./",
   "./index.html",
+  "./paste.html",
   "./style.css",
   "./app.js",
+  "./bookmarklet.js",
   "./manifest.json",
   "./icons/apple-touch-icon.png",
   "./icons/icon-192.png",

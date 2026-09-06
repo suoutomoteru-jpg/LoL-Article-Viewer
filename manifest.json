@@ -1,8 +1,8 @@
 {
-  "name": "Reddit 対訳ビューワー",
+  "name": "Reddit 対訳ビューワー（手動貼り付け）",
   "short_name": "対訳ビューワー",
-  "description": "Reddit本文を一文ずつ日本語訳と英語原文で交互に表示するiPad向けリーダー",
-  "start_url": "./index.html",
+  "description": "Redditの投稿・コメントを貼り付けて日本語訳と英語原文で表示する手動ツール",
+  "start_url": "./paste.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
